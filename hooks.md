@@ -7,8 +7,8 @@ Deterministic gates. Do not treat these as optional style. Overlay may add gates
 - git commit
 - git push / force push
 - creating or changing a remote
-- creating or updating a Jira (or equivalent) ticket
-- publishing Confluence (or equivalent) docs
+- creating or updating a ticket
+- publishing docs
 - project archive / close
 - expanding scope into a new slice
 - irreversible delete
@@ -18,7 +18,7 @@ Deterministic gates. Do not treat these as optional style. Overlay may add gates
 - Read, search, plan
 - Draft files in the workspace (including overlay drafts and `STATE.md`)
 - Run tests / local commands that do not publish
-- Load a skill body when the description matches
+- Load a skill body when the description matches (core: kit `skills/` next to `AGENTS.md`; overlay same-name: overlay `skills/` tree, not cwd)
 
 ## Ticket and doc writes
 

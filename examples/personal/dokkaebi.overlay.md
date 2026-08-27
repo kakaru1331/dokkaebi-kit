@@ -17,4 +17,4 @@ overlay:
     mode: read-only
 ```
 
-Replace `<absolute-directory>` with a real folder (`C:\Users\you\notes` or `/home/you/notes`). If neither overlay sets a ticket/doc provider, do not invent Jira/Confluence writes.
+Replace `<absolute-directory>` with a real folder (`C:\Users\you\notes` or `/home/you/notes`). If neither overlay sets a ticket/doc provider, do not invent ticket or doc writes.

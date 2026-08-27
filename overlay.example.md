@@ -34,6 +34,8 @@ overlay:
     doc: <name | none>
 ```
 
+Keep these keys in **one** fenced `overlay:` block. Edit that block; do not append a second dump.
+
 `memory.path` must be an absolute directory you already have (Windows `C:\Users\you\notes`, Unix `/home/you/notes`). Any folder shape is fine. Core does not require PARA or a named vault.
 
 Relative paths (`skills`, `references.*`) resolve from the **directory that contains that overlay file**, not from the process cwd.
@@ -41,7 +43,7 @@ Relative paths (`skills`, `references.*`) resolve from the **directory that cont
 ## Omit vs `none`
 
 - **Omit** a key — this overlay does not touch it. Earlier overlay (or core default) stays.
-- **`none`** (or empty) — this overlay **clears** that key. Later overlay wins, so env `providers.ticket: none` disables a workspace Jira provider.
+- **`none`** (or empty) — this overlay **clears** that key. Later overlay wins, so env `providers.ticket: none` disables a workspace ticket provider.
 
 Do not copy `none` onto keys you are not deciding. Personal overlays should omit `skills` / `mcp` / `providers` unless they intend to clear the team pack.
 

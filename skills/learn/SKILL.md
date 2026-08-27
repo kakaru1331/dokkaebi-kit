@@ -7,6 +7,14 @@ description: Capture a repeated pattern into the overlay only, never into Dokkae
 
 Core stays thin. Durable taste lives in the overlay.
 
+## One write rule
+
+Overlay keys live in a **single** fenced `overlay:` block in the target overlay file. That file is `./dokkaebi.overlay.md`, or the file `DOKKAEBI_OVERLAY` points at (or `dokkaebi.overlay.md` inside that directory). Edit that block. Do not append a second YAML dump. Do not patch core `AGENTS.md`.
+
+Omit a key to inherit; set `none` to clear. Personal overlays must not set `skills` / `mcp` / `providers` to `none` unless they intend to clear a team pack.
+
+Pattern files (a skill tree, a checklist) live beside the overlay file. Point at them from that same `overlay:` block. One pattern per file. Relative paths resolve from that overlay file's directory.
+
 ## Where to write
 
 Decide the target from the **kind of pattern**, not from whichever overlay happens to exist first.
@@ -15,8 +23,6 @@ Decide the target from the **kind of pattern**, not from whichever overlay happe
 2. Team / repo convention — write to `./dokkaebi.overlay.md`. If that file does not exist, ask; do not put team rules in `DOKKAEBI_OVERLAY`.
 3. Personal taste — write to `DOKKAEBI_OVERLAY` if set. If it is not set, ask whether to set it or write to the workspace file.
 4. Unsure — ask.
-
-Prefer overlay `skills/` or `references/`. One pattern per file. Relative paths resolve from that overlay file's directory.
 
 Never add team field maps, notes dumps, or checklists to this kit's core skills. Never PR a live overlay into this public kernel.
 

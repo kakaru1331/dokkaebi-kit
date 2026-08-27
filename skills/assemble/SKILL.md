@@ -18,7 +18,11 @@ Merge with omit vs `none` as in `overlay.example.md`. Do not print overlay file 
 
 ## Core must actually be read
 
-If you have not opened this kit's `AGENTS.md` this session (Claude `@import` counts as opened), do not claim it is loaded. Print `instructions: unread`, Read the kit `AGENTS.md` and `hooks.md`, then reprint the block.
+If you have not opened this kit's `AGENTS.md` this session (Claude `@import` counts as opened), print `instructions: unread`. Do not continue the user's task. A one-shot Read is not a successful attach. Tell the human to fix attach per `hosts.md`, then rerun `assemble`.
+
+## Skill bodies
+
+Core roles: `<kit>/skills/<name>/SKILL.md` next to the kit `AGENTS.md`, not cwd. Overlay same-name or extras: the overlay file's `skills/` tree, not the kit tree. If overlay **sets** `skills`, take `name` + `description` from each `SKILL.md` there for `skills_always` (do not dump bodies). If a role matches and the winning body is unread, Read it. List which source you opened under `on_demand`.
 
 ## Print this block (plain text, not a table)
 
@@ -40,4 +44,4 @@ assembly
 - If an overlay exists, list only keys it sets (memory, extra skills, MCP, checklist) and which source won. Do not paste their contents.
 - If both overlays set the same key, say env won. If env omitted a key, say workspace kept it. If env set `none`, say env cleared it.
 - If notes in memory contradict this chat, say overlay or user message wins and name what you suppressed.
-- Then continue the user's actual task. Do not stop after the block unless they only asked to assemble.
+- Then continue the user's actual task, unless `instructions` is `unread` (fail closed). Do not stop after the block unless they only asked to assemble or attach is unread.

@@ -14,6 +14,6 @@ Assume apply order: workspace file, then env file. Core HITL unchanged.
 
 - Same workspace
 - Env: `env-clear.overlay.md` — `providers.ticket: none` and `skills: none`
-- Expected: no ticket provider (refuse Jira writes); no extra overlay skills (core `assemble` / `plan` / `review` / `learn` remain); MCP `acme` still present because `mcp` was omitted; memory from env
+- Expected: no ticket provider (refuse ticket writes); no extra overlay skills (core `assemble` / `plan` / `review` / `learn` remain); MCP `acme` still present because `mcp` was omitted; memory from env
 
 If a personal overlay copied `skills: none` / `mcp: none` / `providers: none` from an old stub, it matches this clear case and wipes the team pack. That is why `examples/personal/` omits those keys.
