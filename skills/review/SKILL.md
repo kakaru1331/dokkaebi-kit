@@ -7,10 +7,10 @@ description: Review code or docs against a checklist. Use for PRs, diffs, and dr
 
 ## Checklist source
 
-1. Path in `references.review-checklist` from the merged overlay (env replaces workspace if env **sets** that key; env omit keeps workspace). Resolve the path from the overlay **file** that declared it, not from cwd. Env `none` clears the overlay checklist.
+1. Path in `references.review-checklist` from the merged overlay (lookup replaces product-root if lookup **sets** that key; lookup omit keeps product-root). Resolve the path from the overlay **file** that declared it, not from cwd. Lookup `none` clears the overlay checklist.
 2. Else the default below
 
-Do not merge an overlay checklist with the default below. Overlay wins so teams can replace taste without forking this skill.
+Do not merge an overlay checklist with the default below. Overlay wins so taste can be replaced without forking this skill.
 
 ## Default checklist (only if no overlay checklist)
 

@@ -53,9 +53,9 @@ You may copy or symlink `<path-to-kit>/skills/<name>` into a host skill director
 
 ## Overlay
 
-Discovery is defined in `AGENTS.md`. The workspace file must be **exactly** `./dokkaebi.overlay.md` at the product workspace root (not `./company/dokkaebi.overlay.md`). A directory of overlay files is only valid when `DOKKAEBI_OVERLAY` points at that directory.
+Discovery is defined in `AGENTS.md`. Product-root is **exactly** `./dokkaebi.overlay.md` in the product cwd (not `./shareable/dokkaebi.overlay.md`, and not a `git` toplevel walk). A directory of overlay files is only valid when `DOKKAEBI_OVERLAY` points at that directory.
 
-- `./dokkaebi.overlay.md` — team or private pack. Commit it only in your repo.
-- `DOKKAEBI_OVERLAY` — personal file or directory. Machine-local.
+- `./dokkaebi.overlay.md` — product-root file. Commit it in your repo only if that repo should carry it.
+- `DOKKAEBI_OVERLAY` — lookup. A file, or a directory that contains `dokkaebi.overlay.md`.
 
-Do not open a PR to this public kernel with live ticket keys, doc spaces, or a real company checklist.
+Do not open a PR to this public kernel with live ticket keys, doc spaces, or a real checklist.

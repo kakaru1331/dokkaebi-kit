@@ -1,4 +1,4 @@
-# Review checklist (company stub)
+# Review checklist (shareable stub)
 
 Replace this file in a private overlay. `review` loads this instead of the core default when the overlay points here.
 
@@ -19,4 +19,4 @@ Replace this file in a private overlay. `review` loads this instead of the core 
 - Naming that will confuse the next reviewer
 - Comments that restate the code
 
-Team-specific items go below this line (workflow, style nits, service names). Keep them in your private overlay, not in Dokkaebi Kit core.
+Repo-specific items go below this line (workflow, style nits, service names). Keep them in your overlay, not in Dokkaebi Kit core.

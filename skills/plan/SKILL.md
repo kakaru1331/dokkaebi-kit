@@ -12,7 +12,7 @@ Short plan, then wait only if a gate is already in the way. Do not invent a sess
 1. **Scope** — what is in / out
 2. **Success** — 1–3 checks the human can verify
 3. **Gates** — which `hooks.md` items this work might hit
-4. **Overlay** — workspace and/or env overlay you will use (checklist / provider / memory), or none
+4. **Overlay** — product-root and/or lookup overlay you will use (checklist / provider / memory), or none
 
 ## Rules
 

@@ -11,8 +11,8 @@ Show what the model should treat as loaded. Do not dump overlay or vault files.
 
 Use `AGENTS.md` discovery order. Record each path that exists, or `none`.
 
-1. Workspace `./dokkaebi.overlay.md`
-2. Env `DOKKAEBI_OVERLAY` (file, or directory that contains `dokkaebi.overlay.md`)
+1. Product-root `./dokkaebi.overlay.md` in the product cwd. Do not walk `git` toplevel.
+2. Lookup `DOKKAEBI_OVERLAY` (file, or directory that contains `dokkaebi.overlay.md`)
 
 Merge with omit vs `none` as in `overlay.example.md`. Do not print overlay file contents.
 
@@ -29,8 +29,8 @@ Core roles: `<kit>/skills/<name>/SKILL.md` next to the kit `AGENTS.md`, not cwd.
 ```text
 assembly
   instructions: core AGENTS.md | unread
-  overlay_workspace: <absolute path | none>
-  overlay_env: <absolute path | none>
+  overlay_product_root: <absolute path | none>
+  overlay_lookup: <absolute path | none>
   skills_always: assemble, plan, review, learn[, overlay extras]
   on_demand: <skill bodies you actually opened | none>
   tools: <overlay MCP names | none>
@@ -42,6 +42,6 @@ assembly
 ## Rules
 
 - If an overlay exists, list only keys it sets (memory, extra skills, MCP, checklist) and which source won. Do not paste their contents.
-- If both overlays set the same key, say env won. If env omitted a key, say workspace kept it. If env set `none`, say env cleared it.
+- If both overlays set the same key, say lookup won. If lookup omitted a key, say product-root kept it. If lookup set `none`, say lookup cleared it.
 - If notes in memory contradict this chat, say overlay or user message wins and name what you suppressed.
 - Then continue the user's actual task, unless `instructions` is `unread` (fail closed). Do not stop after the block unless they only asked to assemble or attach is unread.

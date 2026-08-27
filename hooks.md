@@ -16,7 +16,7 @@ Deterministic gates. Do not treat these as optional style. Overlay may add gates
 ## Allowed without asking
 
 - Read, search, plan
-- Draft files in the workspace (including overlay drafts and `STATE.md`)
+- Draft files in the working directory (including overlay drafts and `STATE.md`)
 - Run tests / local commands that do not publish
 - Load a skill body when the description matches (core: kit `skills/` next to `AGENTS.md`; overlay same-name: overlay `skills/` tree, not cwd)
 

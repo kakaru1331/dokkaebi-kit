@@ -2,7 +2,7 @@
 
 How the agent splits work, what it loads, and when it stops. Public kernel, not a product codebase and not a knowledge vault.
 
-A dokkaebi goes with you. Do not live in this clone. Work in your repo. Live overlays (personal notes, team checklists, providers) stay in *your* private repo. This repo ships the contract and fictional examples only.
+A dokkaebi goes with you. Do not live in this clone. Work in your repo. Live overlays stay in *your* repo or on your machine. This repo ships the contract and fictional examples only.
 
 Core is this repo. Your material is overlay. Skill bodies live next to this kit's `AGENTS.md` and load on demand — no installer. `<kit>` is the directory that contains this kit's `AGENTS.md`, not the product cwd.
 
@@ -10,16 +10,31 @@ Core is this repo. Your material is overlay. Skill bodies live next to this kit'
 
 | | Core (this public repo) | Overlay (yours, elsewhere) |
 |---|---|---|
-| Whose | Shared operating rules | Personal notes or a private team pack |
+| Whose | Shared operating rules | Your overlay file(s) |
 | Examples | Load order, HITL, `plan` / `review` | Notes path, ticket fields, review checklist, MCP |
-| Change | Do not fork | `dokkaebi.overlay.md` in your workspace and/or `DOKKAEBI_OVERLAY` |
+| Change | Do not fork | product-root `./dokkaebi.overlay.md` and/or lookup `DOKKAEBI_OVERLAY` |
 
-`examples/personal/` and `examples/company/` are stubs to copy. They are not packs to run. Do not PR live board keys or a real company checklist here. Merge behavior: `examples/merge/`.
+## Where overlays live
+
+One overlay schema. Two discovery sources. You work in the product repo. Do not open an overlay directory and live there. Discovery is `./`, not a `git` toplevel walk.
+
+| Slot | Where | Apply order |
+|---|---|---|
+| **product-root** | `./dokkaebi.overlay.md` in the product cwd | first |
+| **lookup** | path in `DOKKAEBI_OVERLAY` (a file, or a directory that contains `dokkaebi.overlay.md`) | second |
+
+Merge, not replace. Later wins on keys it **sets** (`none` clears; omit keeps earlier). `instructions` append; `skills` / `mcp` union. Table: `overlay.example.md`.
+
+`DOKKAEBI_OVERLAY` is only a path lookup. It is not a `.env` file and not a dotenv layer.
+
+Either source may hold any overlay. A pair, a team, one repo, or a company pack is who you write for — not a kit layer. `host` means Cursor vs Claude (`hosts.md`), not an overlay slot. `memory.path` is an optional folder an overlay may point at, not a third layer.
+
+Stubs to copy (not required tiers, not packs to run): `examples/memory/` (`memory.path` only; either path), `examples/shareable/` (checklist + `providers: none`; product-root — as lookup it clears providers). Merge behavior: `examples/merge/`. Do not PR live board keys or a real checklist here.
 
 ## Load order
 
 1. `AGENTS.md` (always-on)
-2. Overlays, if present — apply workspace, then env (merge, not first-match). Omit vs `none`: `overlay.example.md`
+2. Overlays, if present — apply product-root, then lookup (merge, not first-match). Omit vs `none`: `overlay.example.md`
 3. Skill `name` + `description` from `AGENTS.md` (always), plus overlay `skills/` frontmatter if overlay **sets** `skills`. Host skill-path install is not required
 4. Matching body: core from `<kit>/skills/<name>/SKILL.md`. Overlay same-name wins (overlay `skills/` tree, not the kit tree, not cwd)
 5. MCP / tools from overlay only. Core ships no tools
@@ -44,4 +59,4 @@ Format: [AGENTS.md](https://agents.md) and [Agent Skills](https://agentskills.io
 
 ## Not in this repo
 
-Secrets, company board keys, live team checklists, a plugin kernel, setup scripts for ten hosts.
+Secrets, live board keys, a plugin kernel, setup scripts for ten hosts.
